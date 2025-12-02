@@ -1,0 +1,10 @@
+# Dailymotion API Configuration
+# Copy this file to config.yml and fill in your credentials
+
+# API credentials from https://www.dailymotion.com/settings/developer
+api_key: YOUR_API_KEY
+api_secret: YOUR_API_SECRET
+
+# Your Dailymotion account credentials
+username: YOUR_USERNAME
+password: YOUR_PASSWORD
