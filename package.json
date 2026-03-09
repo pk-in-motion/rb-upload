@@ -1,0 +1,39 @@
+{
+  "name": "dailymotion-video-upload-app",
+  "version": "1.0.0",
+  "description": "Simple app to publish videos to Dailymotion",
+  "type": "module",
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "check": "tsc --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pk-in-motion/rb-upload.git"
+  },
+  "keywords": [
+    "dailymotion",
+    "video-upload",
+    "express",
+    "typescript"
+  ],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/pk-in-motion/rb-upload/issues"
+  },
+  "homepage": "https://github.com/pk-in-motion/rb-upload#readme",
+  "dependencies": {
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.3.5",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
+}

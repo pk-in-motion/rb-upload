@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dailymotion Video Upload</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 2rem;
+        max-width: 860px;
+      }
+
+      h1 {
+        margin-bottom: 0.5rem;
+      }
+
+      .hint {
+        color: #555;
+        margin-bottom: 1.5rem;
+      }
+
+      form {
+        display: grid;
+        gap: 0.75rem;
+      }
+
+      label {
+        font-weight: 600;
+      }
+
+      input,
+      textarea,
+      select,
+      button {
+        font-size: 14px;
+        padding: 0.5rem;
+      }
+
+      textarea {
+        min-height: 90px;
+      }
+
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+
+      .output {
+        white-space: pre-wrap;
+        background: #f6f8fa;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 1rem;
+        margin-top: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Dailymotion Upload App</h1>
+    <p class="hint">
+      Fill in video metadata, then submit to publish through
+      <code>/rest/user/{userId}/videos</code>.
+    </p>
+
+    <form id="uploadForm">
+      <div>
+        <label for="title">Title</label>
+        <input id="title" name="title" value="Video Title" required />
+      </div>
+
+      <div>
+        <label for="description">Description</label>
+        <textarea id="description" name="description">Video Description</textarea>
+      </div>
+
+      <div>
+        <label for="url">Video URL</label>
+        <input
+          id="url"
+          name="url"
+          value="https://streaming.dmvs-apac.com/videoId.mp4"
+          required
+        />
+      </div>
+
+      <div>
+        <label for="thumbnail_url">Thumbnail URL</label>
+        <input id="thumbnail_url" name="thumbnail_url" value="https://thumbnail.jpg" />
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="channel">Channel</label>
+          <input id="channel" name="channel" value="tech" />
+        </div>
+        <div>
+          <label for="language">Language</label>
+          <input id="language" name="language" value="en" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="is_created_for_kids">Created for Kids</label>
+          <select id="is_created_for_kids" name="is_created_for_kids">
+            <option value="false" selected>false</option>
+            <option value="true">true</option>
+          </select>
+        </div>
+        <div>
+          <label for="private">Private</label>
+          <select id="private" name="private">
+            <option value="false" selected>false</option>
+            <option value="true">true</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label for="userId">User ID</label>
+        <input id="userId" name="userId" value="x1abc123" required />
+      </div>
+
+      <div>
+        <label for="tags">Tags</label>
+        <input id="tags" name="tags" value="tag1,tag2,tag3" />
+      </div>
+
+      <button type="submit">Upload to Dailymotion</button>
+    </form>
+
+    <h3>Response</h3>
+    <div id="output" class="output">Waiting for upload...</div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
